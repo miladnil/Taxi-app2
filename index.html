@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Taxi Income" />
+  <title>Taxi Income Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>Taxi Income</h1>
+        <p>Track trips, tips, expenses and weekly statistics</p>
+      </div>
+      <button id="resetBtn" class="ghost danger">Reset</button>
+    </header>
+
+    <section class="tabs">
+      <button id="tabAdd" class="tab active">Add Trip</button>
+      <button id="tabWeekly" class="tab">Weekly Report</button>
+      <button id="tabTrips" class="tab">Trips</button>
+    </section>
+
+    <section id="addView">
+      <section class="card">
+        <h2>Add Trip</h2>
+        <div class="grid">
+          <label>Date<input id="date" type="date" /></label>
+          <label>Platform<select id="platform"><option>Uber</option><option>Bolt</option><option>Taxi</option><option>FreeNow</option><option>Private</option><option>Other</option></select></label>
+          <label>Payment<select id="payment"><option>App/Card</option><option>Cash</option><option>Mixed</option></select></label>
+          <label>Fare €<input id="fare" type="number" inputmode="decimal" step="0.01" placeholder="0.00" /></label>
+          <label>Tip €<input id="tip" type="number" inputmode="decimal" step="0.01" placeholder="0.00" /></label>
+          <label>Expense €<input id="expense" type="number" inputmode="decimal" step="0.01" placeholder="0.00" /></label>
+        </div>
+        <label>Note<input id="note" type="text" placeholder="Optional: airport, parking, night shift..." /></label>
+        <button id="saveBtn" class="primary">Save Trip</button>
+      </section>
+
+      <section class="stats">
+        <div class="stat"><span>Total Fare</span><strong id="totalFare">€0.00</strong></div>
+        <div class="stat"><span>Total Tips</span><strong id="totalTips">€0.00</strong></div>
+        <div class="stat"><span>Expenses</span><strong id="totalExpenses">€0.00</strong></div>
+        <div class="stat net"><span>Net Profit</span><strong id="netProfit">€0.00</strong></div>
+        <div class="stat"><span>Trips</span><strong id="tripCount">0</strong></div>
+        <div class="stat"><span>Cash</span><strong id="cashTotal">€0.00</strong></div>
+      </section>
+    </section>
+
+    <section id="weeklyView" class="hidden">
+      <section class="card">
+        <div class="row">
+          <h2>Weekly Report</h2>
+          <button id="exportWeeklyBtn" class="ghost">Export Weekly CSV</button>
+        </div>
+        <label>Select Week<select id="weekSelect"></select></label>
+        <section class="stats compact">
+          <div class="stat"><span>Week Fare</span><strong id="weekFare">€0.00</strong></div>
+          <div class="stat"><span>Week Tips</span><strong id="weekTips">€0.00</strong></div>
+          <div class="stat"><span>Week Expenses</span><strong id="weekExpenses">€0.00</strong></div>
+          <div class="stat net"><span>Week Net</span><strong id="weekNet">€0.00</strong></div>
+          <div class="stat"><span>Trips</span><strong id="weekTrips">0</strong></div>
+          <div class="stat"><span>Average / Trip</span><strong id="weekAverage">€0.00</strong></div>
+          <div class="stat"><span>Cash</span><strong id="weekCash">€0.00</strong></div>
+          <div class="stat"><span>Best Platform</span><strong id="weekBestPlatform">-</strong></div>
+        </section>
+      </section>
+
+      <section class="card">
+        <h2>Weekly History</h2>
+        <div id="weeklyList" class="weekly-list"></div>
+      </section>
+    </section>
+
+    <section id="tripsView" class="hidden">
+      <section class="card">
+        <div class="row">
+          <h2>Trips</h2>
+          <button id="exportBtn" class="ghost">Export CSV</button>
+        </div>
+        <div id="tripList" class="trip-list"></div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
